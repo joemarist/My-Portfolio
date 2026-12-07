@@ -64,13 +64,11 @@
 @media(hover:hover) and (pointer:fine){.back-to-top:hover{background:var(--accent);color:var(--on-accent)}}
 
 /* Reduce the visual weight of long project galleries without hiding them. */
-#work .showcase{content-visibility:auto;contain-intrinsic-size:auto 900px}
 #products .prod-group{content-visibility:auto;contain-intrinsic-size:auto 500px}
 #tools .certs-head,#tools .carousel-wrap{content-visibility:auto;contain-intrinsic-size:auto 360px}
 
 @media(max-width:860px){
   .project-details{grid-column:auto;grid-row:auto;margin-top:18px}
-  #work .showcase{content-visibility:visible;contain-intrinsic-size:auto}
   #products .prod-group,#tools .certs-head,#tools .carousel-wrap{content-visibility:visible;contain-intrinsic-size:auto}
 }
 @media(prefers-reduced-motion:reduce){
