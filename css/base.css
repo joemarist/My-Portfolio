@@ -1,0 +1,75 @@
+/* GSAP mode: only active when the "gs" class is present */
+.gs .reveal{opacity:0;transition:none}
+.gs .fade-in{animation:none;opacity:0}
+.gs .line{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .gs .line{visibility:hidden}
+  .gs .tl-fill{transform:scaleY(0);transform-origin:top}
+}
+
+
+/* Layout: a working ledger. Oversized name beside an "at a glance" card, then ruled rows for services, work, tools, education and contact. */
+:root{
+  --paper:#F2F4F0;
+  --surface:#E7ECE7;
+  --ink:#0F1F1B;
+  --muted:#55655F;
+  --line:#CCD5CE;
+  --accent:#2447F5;
+  --on-accent:#FFFFFF;
+  --mark:#F4B73F;
+  --on-mark:#0F1F1B;
+  --ok:#1E8A5A;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --gutter:clamp(16px,4vw,40px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C1311;--surface:#131D1A;--ink:#E9F0EB;--muted:#93A59E;--line:#23312C;
+    --accent:#8EA2FF;--on-accent:#0C1311;--mark:#F4B73F;--on-mark:#0F1F1B;--ok:#4FD08F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C1311;--surface:#131D1A;--ink:#E9F0EB;--muted:#93A59E;--line:#23312C;
+  --accent:#8EA2FF;--on-accent:#0C1311;--mark:#F4B73F;--on-mark:#0F1F1B;--ok:#4FD08F;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font:400 1rem/1.6 var(--f-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{
+  position:fixed;
+  top:8px;
+  left:8px;
+  z-index:1000;
+  padding:10px 14px;
+  background:var(--ink);
+  color:var(--paper);
+  border:2px solid var(--accent);
+  text-decoration:none;
+  transform:translateY(-150%);
+}
+
+.skip-link:focus{
+  transform:translateY(0);
+}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:72px}
+.label{font:500 .76rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
