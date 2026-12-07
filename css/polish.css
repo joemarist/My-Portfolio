@@ -1,0 +1,71 @@
+
+
+/* Portfolio UX polish inspired by editorial case-study portfolios */
+#work .work-index{
+  margin:clamp(26px,4vw,42px) 0 clamp(42px,6vw,64px);
+  padding:18px 0 20px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.work-index-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  margin-bottom:14px;
+}
+.work-index-hint{font-size:.84rem;color:var(--muted)}
+.work-index-links{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:2px 2px 7px;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+  overscroll-behavior-x:contain;
+}
+.work-index-links a{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  flex:0 0 auto;
+  min-height:42px;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:.88rem;
+  font-weight:600;
+  text-decoration:none;
+  scroll-snap-align:start;
+  transition:transform 180ms var(--ease-out),background-color 180ms ease,border-color 180ms ease,color 180ms ease;
+}
+.work-index-links a span{
+  color:var(--muted);
+  font:500 .68rem var(--f-mono);
+}
+.work-index-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .work-index-links a:hover{
+    transform:translateY(-2px);
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .work-index-links a:hover span{color:inherit;opacity:.72}
+}
+#work .showcase[id]{scroll-margin-top:92px}
+#contact h2{max-width:16ch;font-size:clamp(2rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.035em}
+#contact .contact{padding-block:clamp(8px,2vw,20px)}
+@media(max-width:620px){
+  .work-index-heading{align-items:flex-start;flex-direction:column}
+  .work-index-hint{font-size:.8rem}
+  .work-index-links{margin-right:calc(-1 * var(--gutter));padding-right:var(--gutter)}
+}
+@media(prefers-reduced-motion:reduce){
+  .work-index-links a{transition:none}
+  .work-index-links a:hover{transform:none}
+}
