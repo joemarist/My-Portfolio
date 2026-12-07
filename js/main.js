@@ -317,6 +317,47 @@
       }catch(e){fallback();}
     });
   });
+
+  /* Portfolio navigation, reading progress and compact return-to-top control */
+  var progressBar=document.getElementById('reading-progress-bar');
+  var backToTop=document.querySelector('.back-to-top');
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var sections=navLinks.map(function(link){
+    return document.querySelector(link.getAttribute('href'));
+  }).filter(Boolean);
+  var scrollQueued=false;
+  function updateReadingProgress(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    if(progressBar)progressBar.style.transform='scaleX('+progress+')';
+    if(backToTop)backToTop.classList.toggle('is-visible',window.scrollY>640);
+    scrollQueued=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!scrollQueued){
+      scrollQueued=true;
+      window.requestAnimationFrame(updateReadingProgress);
+    }
+  },{passive:true});
+  window.addEventListener('resize',updateReadingProgress);
+  updateReadingProgress();
+
+  if('IntersectionObserver' in window){
+    var sectionObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting)return;
+        navLinks.forEach(function(link){
+          if(link.getAttribute('href')==='#'+entry.target.id){
+            link.setAttribute('aria-current','location');
+          }else{
+            link.removeAttribute('aria-current');
+          }
+        });
+      });
+    },{rootMargin:'-18% 0px -68% 0px',threshold:0});
+    sections.forEach(function(section){sectionObserver.observe(section);});
+  }
+
 })();
 
 /* Mobile safety refresh */

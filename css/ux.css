@@ -1,0 +1,79 @@
+/* Focused UX refinements: navigation, reading orientation and progressive project detail */
+
+/* A quiet progress cue helps visitors understand the length of the page. */
+.reading-progress{
+  position:fixed;inset:0 0 auto;z-index:30;height:3px;pointer-events:none;
+  background:transparent;
+}
+.reading-progress span{
+  display:block;width:100%;height:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;will-change:transform;
+}
+
+/* Keep navigation available on small screens instead of removing it. */
+.nav-links a[aria-current="location"]{
+  color:var(--accent);font-weight:700;
+}
+.nav-links a[aria-current="location"]::after{clip-path:inset(0 0 0 0);background:var(--accent)}
+@media(max-width:760px){
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-block:9px}
+  .nav{display:contents}
+  .icon-btn{grid-column:2;grid-row:1}
+  .nav-links{
+    grid-column:1/-1;grid-row:2;display:flex;gap:22px;min-width:0;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    padding:9px 1px 2px;white-space:nowrap;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:none;font-size:.84rem}
+  .site-header{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+
+/* Project descriptions stay concise until a visitor asks for more. */
+.project-details{
+  grid-column:2;grid-row:1;min-width:0;align-self:start;
+  border-top:1px solid var(--line);
+}
+.project-details summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:13px 0;cursor:pointer;list-style:none;
+  font:600 .9rem var(--f-body);color:var(--accent);
+}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary::after{
+  content:"+";display:grid;place-items:center;flex:none;width:26px;height:26px;
+  border:1px solid var(--line);border-radius:50%;font:400 1.1rem var(--f-body);color:var(--ink);
+  transition:transform 180ms ease,background-color 180ms ease;
+}
+.project-details[open] summary::after{content:"−";background:var(--surface);transform:rotate(180deg)}
+.project-details .points{padding-bottom:4px}
+.project-details .points li:first-child{border-top:0}
+.project-details summary:focus-visible{outline-offset:4px}
+
+/* A low-profile return control appears only after meaningful scrolling. */
+.back-to-top{
+  position:fixed;right:clamp(16px,3vw,30px);bottom:clamp(16px,3vw,30px);z-index:20;
+  display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ink);color:var(--paper);
+  text-decoration:none;font:600 1.25rem var(--f-body);
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity 180ms ease,transform 180ms ease,visibility 180ms ease,background-color 180ms ease;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);
+}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (pointer:fine){.back-to-top:hover{background:var(--accent);color:var(--on-accent)}}
+
+/* Reduce the visual weight of long project galleries without hiding them. */
+#work .showcase{content-visibility:auto;contain-intrinsic-size:auto 900px}
+#products .prod-group{content-visibility:auto;contain-intrinsic-size:auto 500px}
+#tools .certs-head,#tools .carousel-wrap{content-visibility:auto;contain-intrinsic-size:auto 360px}
+
+@media(max-width:860px){
+  .project-details{grid-column:auto;grid-row:auto;margin-top:18px}
+  #work .showcase{content-visibility:visible;contain-intrinsic-size:auto}
+  #products .prod-group,#tools .certs-head,#tools .carousel-wrap{content-visibility:visible;contain-intrinsic-size:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .reading-progress span,.project-details summary::after,.back-to-top{transition:none}
+  .back-to-top{transform:none}
+}
